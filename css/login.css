@@ -1,0 +1,45 @@
+/* Login Page Styles */
+.input-field {
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(29, 201, 98, 0.15);
+}
+
+.btn-primary {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(29, 201, 98, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.logo-container {
+  animation: slideUp 0.8s ease-out;
+}
+
+.form-container {
+  animation: slideUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}

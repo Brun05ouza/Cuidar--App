@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestão de Estresse</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="../js/tailwind-config.js"></script>`n<script src="../js/dark-mode.js"></script>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<!-- Header -->
+<header class="flex items-center bg-surface-light dark:bg-surface-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<button onclick="goBack()" class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center text-text-light dark:text-text-dark">Gestão de Estresse</h1>
+<div class="size-10 shrink-0"></div>
+</header>
+
+<main class="flex-1 px-4 pb-20 overflow-y-auto">
+<!-- Técnicas Rápidas -->
+<section class="mb-6">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4 pt-4">Técnicas Rápidas</h2>
+<div class="grid gap-3">
+<button onclick="startBreathing()" class="flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+<span class="material-symbols-outlined text-2xl">air</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-semibold text-text-light dark:text-text-dark">Respiração 4-7-8</p>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Técnica rápida para acalmar • 2 min</p>
+</div>
+</button>
+
+<button onclick="startGrounding()" class="flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-600">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-semibold text-text-light dark:text-text-dark">Técnica 5-4-3-2-1</p>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Grounding para ansiedade • 3 min</p>
+</div>
+</button>
+
+<button onclick="startRelaxation()" class="flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-purple-100 text-purple-600">
+<span class="material-symbols-outlined text-2xl">self_improvement</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-semibold text-text-light dark:text-text-dark">Relaxamento Muscular</p>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Alívio da tensão corporal • 5 min</p>
+</div>
+</button>
+</div>
+</section>
+
+<!-- Estratégias de Enfrentamento -->
+<section class="mb-6">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4">Estratégias de Enfrentamento</h2>
+<div class="space-y-3">
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl">
+<h3 class="font-semibold text-text-light dark:text-text-dark mb-2">💭 Reestruturação Cognitiva</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70 mb-2">Questione pensamentos negativos:</p>
+<ul class="text-sm text-text-light/70 dark:text-text-dark/70 space-y-1">
+<li>• "Isso é realmente verdade?"</li>
+<li>• "Qual a evidência?"</li>
+<li>• "Como posso ver isso de outra forma?"</li>
+</ul>
+</div>
+
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl">
+<h3 class="font-semibold text-text-light dark:text-text-dark mb-2">⏰ Gestão do Tempo</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70 mb-2">Organize suas prioridades:</p>
+<ul class="text-sm text-text-light/70 dark:text-text-dark/70 space-y-1">
+<li>• Faça uma lista de tarefas</li>
+<li>• Defina prioridades (urgente vs importante)</li>
+<li>• Divida tarefas grandes em menores</li>
+</ul>
+</div>
+
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl">
+<h3 class="font-semibold text-text-light dark:text-text-dark mb-2">🗣️ Comunicação Assertiva</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70 mb-2">Expresse suas necessidades:</p>
+<ul class="text-sm text-text-light/70 dark:text-text-dark/70 space-y-1">
+<li>• Seja claro e direto</li>
+<li>• Use "eu sinto" ao invés de "você faz"</li>
+<li>• Estabeleça limites saudáveis</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="sticky bottom-0">
+<div class="flex gap-2 border-t border-[#f0f4f2] dark:border-subtext-dark/20 bg-white dark:bg-[#1A2C22] px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="home.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">home</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Início</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="assistente.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="bem-estar.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill text-2xl">spa</span>
+</div>
+<p class="text-primary text-xs font-medium leading-normal tracking-[0.015em]">Bem-estar</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="setting.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Perfil</p>
+</a>
+</div>
+</footer>
+
+<!-- Exercise Modal -->
+<div id="exerciseModal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 max-w-sm w-full">
+<div class="text-center">
+<div id="exerciseIcon" class="text-6xl mb-4">🫁</div>
+<h3 id="exerciseTitle" class="text-xl font-bold text-text-light dark:text-text-dark mb-2">Respiração 4-7-8</h3>
+<p id="exerciseInstruction" class="text-text-light/70 dark:text-text-dark/70 mb-6">Inspire por 4 segundos</p>
+<div id="exerciseTimer" class="text-4xl font-bold text-primary mb-6">4</div>
+<button onclick="stopExercise()" class="w-full bg-red-100 text-red-600 py-3 rounded-xl font-semibold hover:bg-red-200 transition-colors">
+Parar
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="../js/bem-estar.js"></script>
+</body>
+</html>

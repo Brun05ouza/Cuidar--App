@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cuidar + - Login</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../js/tailwind-config.js"></script>`n<script src="../js/dark-mode.js"></script>
+<script src="../js/dark-mode.js"></script>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+<link href="../css/animations.css" rel="stylesheet"/>
+<link href="../css/buttons.css" rel="stylesheet"/>
+<link href="../css/cards.css" rel="stylesheet"/>
+<link href="../css/login.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden" style='font-family: "Inter", "Noto Sans", sans-serif;'>
+<main class="flex-grow flex flex-col justify-center p-6">
+
+<!-- Logo and Welcome -->
+<div class="logo-container flex flex-col items-center text-center mb-8">
+<div class="relative mb-6">
+<div class="h-24 w-24 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center animate-pulse-gentle">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;">
+spa
+</span>
+</div>
+</div>
+<h1 class="text-text-light dark:text-text-dark tracking-tight text-[28px] font-bold leading-tight mb-2">Cuidar +</h1>
+<p class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal">Entre com suas credenciais para acessar sua jornada de bem-estar</p>
+</div>
+
+<!-- Login Form -->
+<div class="form-container space-y-6">
+<form id="loginForm" class="space-y-4">
+<!-- CPF Field -->
+<div class="space-y-2">
+<label for="cpf" class="block text-text-light dark:text-text-dark text-sm font-medium">CPF</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-muted-light dark:text-text-muted-dark text-xl">person</span>
+</div>
+<input 
+  type="text" 
+  id="cpf" 
+  name="cpf"
+  placeholder="00000000000"
+  maxlength="11"
+  class="input-field block w-full pl-10 pr-3 py-3 border border-border-light dark:border-border-dark rounded-xl bg-card-light dark:bg-card-dark text-text-light dark:text-text-dark placeholder-text-muted-light dark:placeholder-text-muted-dark focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+  required
+/>
+</div>
+</div>
+
+<!-- Password Field -->
+<div class="space-y-2">
+<label for="password" class="block text-text-light dark:text-text-dark text-sm font-medium">Senha</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-muted-light dark:text-text-muted-dark text-xl">lock</span>
+</div>
+<input 
+  type="password" 
+  id="password" 
+  name="password"
+  placeholder="Digite sua senha"
+  class="input-field block w-full pl-10 pr-12 py-3 border border-border-light dark:border-border-dark rounded-xl bg-card-light dark:bg-card-dark text-text-light dark:text-text-dark placeholder-text-muted-light dark:placeholder-text-muted-dark focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+  required
+/>
+<button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center z-10">
+<span id="eyeIcon" class="material-symbols-outlined text-text-muted-light dark:text-text-muted-dark text-xl hover:text-primary transition-colors select-none">visibility</span>
+</button>
+</div>
+</div>
+
+<!-- Remember Me -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input type="checkbox" id="remember" class="w-4 h-4 text-primary bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark rounded focus:ring-primary focus:ring-2">
+<span class="text-text-muted-light dark:text-text-muted-dark text-sm">Lembrar de mim</span>
+</label>
+<button type="button" onclick="forgotPassword()" class="text-primary text-sm hover:underline">Esqueci minha senha</button>
+</div>
+
+
+
+<!-- Login Button -->
+<button type="submit" class="btn-primary w-full flex items-center justify-center gap-2 h-12 hover-glow animate-fadeIn">
+<span class="truncate">Entrar</span>
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+
+<!-- Accessibility Options -->
+<div class="card-glass mt-6 p-4 bg-primary/5 dark:bg-primary/10 border border-primary/20 animate-fadeIn">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-sm">accessibility_new</span>
+<span class="text-text-light dark:text-text-dark text-sm font-medium">Opções de Acessibilidade</span>
+</div>
+<div class="flex gap-2">
+<button onclick="enableVoiceLogin()" class="btn-icon text-xs hover-scale">
+<span class="material-symbols-outlined text-sm">mic</span>
+Login por voz
+</button>
+<button onclick="increaseFontSize()" class="btn-icon text-xs hover-scale">
+<span class="material-symbols-outlined text-sm">text_fields</span>
+Aumentar fonte
+</button>
+</div>
+</div>
+
+
+
+<!-- Help Section -->
+<div class="text-center mt-6">
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm mb-2">Precisa de ajuda?</p>
+<button onclick="getHelp()" class="text-primary text-sm hover:underline">Fale com o suporte</button>
+</div>
+</div>
+
+</main>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+<div class="bg-card-light dark:bg-card-dark rounded-xl p-6 flex flex-col items-center gap-4">
+<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+<p class="text-text-light dark:text-text-dark text-sm">Entrando...</p>
+</div>
+</div>
+
+<script src="../js/login.js"></script>
+
+</body></html>

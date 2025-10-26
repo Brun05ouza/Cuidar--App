@@ -1,0 +1,144 @@
+/* Estilos de Botões Melhorados */
+
+/* Botão Primário */
+.btn-primary {
+  background: linear-gradient(135deg, #1dc962, #16a34a);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(29, 201, 98, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Botão Secundário */
+.btn-secondary {
+  background: rgba(29, 201, 98, 0.1);
+  border: 2px solid #1dc962;
+  border-radius: 12px;
+  color: #1dc962;
+  font-weight: 600;
+  padding: 10px 22px;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #1dc962;
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Botão de Perigo */
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+/* Botão Flutuante */
+.btn-float {
+  background: linear-gradient(135deg, #1dc962, #16a34a);
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 4px 12px rgba(29, 201, 98, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.btn-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(29, 201, 98, 0.5);
+}
+
+/* Botão com Ícone */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-icon:hover {
+  border-color: #1dc962;
+  box-shadow: 0 4px 12px rgba(29, 201, 98, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Botão Glassmorphism */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  color: white;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Botão Neon */
+.btn-neon {
+  background: transparent;
+  border: 2px solid #1dc962;
+  border-radius: 12px;
+  color: #1dc962;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.btn-neon:hover {
+  background: #1dc962;
+  color: white;
+  box-shadow: 0 0 20px rgba(29, 201, 98, 0.6);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}

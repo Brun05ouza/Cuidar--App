@@ -1,0 +1,39 @@
+/* Tailwind CSS Configuration */
+:root {
+  --primary: #1dc962;
+  --background-light: #f6f8f7;
+  --background-dark: #112117;
+  --text-light: #111714;
+  --text-dark: #f6f8f7;
+  --text-muted-light: #648772;
+  --text-muted-dark: #a0b5a9;
+  --card-light: #ffffff;
+  --card-dark: #1a2c22;
+  --border-light: #dce5df;
+  --border-dark: #2c3e34;
+  --surface-light: #ffffff;
+  --surface-dark: #1a2c20;
+  --surface-subtle-light: #f0f4f2;
+  --surface-subtle-dark: #243a2c;
+  --subtext-light: #648772;
+  --subtext-dark: #9ab8a7;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.fill {
+  font-variation-settings: 'FILL' 1;
+}
+
+body {
+  min-height: max(884px, 100dvh);
+}
+
+/* Import das melhorias */
+@import url('animations.css');
+@import url('buttons.css');
+@import url('cards.css');
+@import url('global-improvements.css');
+@import url('dark-mode-text.css');

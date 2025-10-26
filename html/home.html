@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cuidar +</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../js/tailwind-config.js"></script>
+<script src="../js/dark-mode.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="../points-notification.css" rel="stylesheet"/>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+<link href="../animations.css" rel="stylesheet"/>
+<link href="../buttons.css" rel="stylesheet"/>
+<link href="../css/cards.css" rel="stylesheet"/>
+<link href="../css/home.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<main class="flex-grow">
+<!-- Header com saudação -->
+<div class="px-4 pt-4 pb-2">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-green-400 flex items-center justify-center">
+<span class="text-white font-bold text-lg">M</span>
+</div>
+<div>
+<h1 class="text-text-light dark:text-text-dark text-2xl font-bold">Olá, Maria!</h1>
+<p class="text-subtext-light dark:text-subtext-dark text-sm">Quinta-feira, 14 de dezembro</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button onclick="openRewards()" class="flex items-center gap-2 px-3 py-2 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 hover:bg-yellow-200 dark:hover:bg-yellow-900/50 transition-colors">
+<span class="material-symbols-outlined text-lg">stars</span>
+<span class="font-bold text-sm" id="userPoints">250</span>
+</button>
+<button onclick="logout()" aria-label="Sair" class="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors">
+<span class="material-symbols-outlined text-xl">logout</span>
+</button>
+</div>
+</div>
+
+</div>
+
+<!-- Card de destaque -->
+<div class="px-4 mb-6">
+<div class="card-gradient relative overflow-hidden p-6 text-white shadow-lg animate-slideUp">
+<div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/10"></div>
+<div class="absolute -left-4 -bottom-4 h-20 w-20 rounded-full bg-white/10"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+<span class="text-sm font-medium opacity-90">Recomendado para você</span>
+</div>
+<h2 class="text-xl font-bold mb-2">Pausa Mindful de 5 min</h2>
+<p class="text-sm opacity-90 mb-4">Respire fundo e reconecte-se com o momento presente.</p>
+<button onclick="startMindfulness()" class="btn-glass flex items-center gap-2 px-4 py-2 text-sm font-semibold hover-scale">
+<span class="material-symbols-outlined text-lg">play_circle</span>
+Começar agora
+</button>
+</div>
+</div>
+</div>
+
+<!-- Card Questionário Semanal -->
+<div class="px-4 mb-6">
+<div class="interactive-card p-4 border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/20 animate-fadeIn">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-2xl">schedule</span>
+</div>
+<div>
+<h3 class="text-text-light dark:text-text-dark font-semibold text-sm">Questionário Semanal</h3>
+<p class="text-blue-600 dark:text-blue-400 text-xs font-medium" id="nextQuestionnaireTime">Próximo em 3 dias</p>
+</div>
+</div>
+<a href="questionario.html" class="px-3 py-1 bg-blue-500 text-white text-xs rounded-full hover:bg-blue-600 transition-colors">
+Fazer agora
+</a>
+</div>
+</div>
+</div>
+
+<!-- Menu de ações rápidas -->
+<div class="px-4 mb-6">
+<h3 class="text-text-light dark:text-text-dark font-semibold mb-3">Suas ferramentas</h3>
+<div class="grid grid-cols-2 gap-3">
+<a href="assistente.html" class="interactive-card flex flex-col items-center gap-3 p-4 animate-fadeIn">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+</div>
+<span class="text-text-light dark:text-text-dark text-sm font-medium">Assistente</span>
+</a>
+
+<button onclick="openWellness()" class="interactive-card flex flex-col items-center gap-3 p-4 animate-fadeIn">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-3xl">spa</span>
+</div>
+<span class="text-text-light dark:text-text-dark text-sm font-medium">Bem-estar</span>
+</button>
+
+<a href="questionario.html" class="interactive-card flex flex-col items-center gap-3 p-4 animate-fadeIn">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-3xl">quiz</span>
+</div>
+<span class="text-text-light dark:text-text-dark text-sm font-medium">Questionário</span>
+</a>
+
+<button onclick="openRewards()" class="interactive-card flex flex-col items-center gap-3 p-4 animate-fadeIn">
+<div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400">
+<span class="material-symbols-outlined text-3xl">redeem</span>
+</div>
+<span class="text-text-light dark:text-text-dark text-sm font-medium">Recompensas</span>
+</button>
+</div>
+
+<!-- Frase Motivacional -->
+<button onclick="showMotivationalQuote()" class="card-glass mt-6 p-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border border-purple-100 dark:border-purple-800 w-full text-left hover-lift animate-pulse-custom">
+<div class="flex items-center gap-3">
+<div class="text-2xl">✨</div>
+<div>
+<h4 class="text-text-light dark:text-text-dark font-semibold mb-1">Frase do Dia</h4>
+<p class="text-purple-600 dark:text-purple-400 text-sm font-medium">Toque para ver sua motivação diária</p>
+</div>
+</div>
+</button>
+</div>
+</main>
+
+<footer class="sticky bottom-0">
+<div class="flex gap-2 border-t border-[#f0f4f2] dark:border-subtext-dark/20 bg-white dark:bg-[#1A2C22] px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="home.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill text-2xl">home</span>
+</div>
+<p class="text-primary text-xs font-medium leading-normal tracking-[0.015em]">Início</p>
+</a>
+
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="assistente.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="bem-estar.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Bem-estar</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="setting.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Perfil</p>
+</a>
+</div>
+</footer>
+</div>
+</div>
+
+<!-- Modal Motivacional -->
+<div id="motivationalModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 hidden z-50">
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl modal-enter" id="modalContent">
+<div class="text-center">
+<div class="text-4xl mb-4">🌟</div>
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark mb-4">Frase do Dia</h3>
+<p class="text-gray-900 dark:text-white text-center leading-relaxed mb-6 font-bold text-lg" id="motivationalText">
+"O sucesso é a soma de pequenos esforços repetidos dia após dia."
+</p>
+<button onclick="closeMotivationalModal()" class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-primary/90 transition-colors">
+Fechar
+</button>
+</div>
+</div>
+</div>
+
+<!-- Modal de Recompensas -->
+<div id="rewardsModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 hidden z-50">
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl modal-enter max-h-[80vh] overflow-y-auto">
+<div class="text-center mb-4">
+<div class="text-4xl mb-2">🏆</div>
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark mb-2">Suas Recompensas</h3>
+<div class="flex items-center justify-center gap-2 mb-4">
+<span class="material-symbols-outlined text-yellow-500">stars</span>
+<span class="text-2xl font-bold text-yellow-600" id="modalPoints">250</span>
+<span class="text-sm text-gray-600 dark:text-gray-300">pontos</span>
+</div>
+</div>
+
+<div class="space-y-3 mb-6">
+<div class="reward-item flex items-center justify-between p-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-2xl">☕</span>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Café Grátis</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300">Vale para cantina</p>
+</div>
+</div>
+<div class="text-right">
+<button onclick="redeemReward('cafe', 150)" class="px-3 py-1 bg-primary text-white text-xs rounded-full hover:bg-primary/90">
+150 pts
+</button>
+</div>
+</div>
+
+<div class="reward-item flex items-center justify-between p-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-2xl">🍕</span>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Almoço Desconto 20%</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300">Restaurante corporativo</p>
+</div>
+</div>
+<div class="text-right">
+<button onclick="redeemReward('almoco', 300)" class="px-3 py-1 bg-primary text-white text-xs rounded-full hover:bg-primary/90">
+300 pts
+</button>
+</div>
+</div>
+
+<div class="reward-item flex items-center justify-between p-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-2xl">🏋️</span>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Academia 1 Semana</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300">Acesso livre</p>
+</div>
+</div>
+<div class="text-right">
+<button onclick="redeemReward('academia', 600)" class="px-3 py-1 bg-primary text-white text-xs rounded-full hover:bg-primary/90">
+600 pts
+</button>
+</div>
+</div>
+
+<div class="reward-item flex items-center justify-between p-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-2xl">🎁</span>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Vale Presente R$50</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300">Lojas parceiras</p>
+</div>
+</div>
+<div class="text-right">
+<button onclick="redeemReward('vale', 1500)" class="px-3 py-1 bg-primary text-white text-xs rounded-full hover:bg-primary/90">
+1500 pts
+</button>
+</div>
+</div>
+
+<div class="reward-item flex items-center justify-between p-3 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="text-2xl">🏠</span>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Home Office 1 Dia</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300">Trabalho remoto</p>
+</div>
+</div>
+<div class="text-right">
+<button onclick="redeemReward('homeoffice', 900)" class="px-3 py-1 bg-primary text-white text-xs rounded-full hover:bg-primary/90">
+900 pts
+</button>
+</div>
+</div>
+</div>
+
+<button onclick="closeRewardsModal()" class="w-full bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-200 py-3 rounded-xl font-semibold hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors">
+Fechar
+</button>
+</div>
+</div>
+
+<script src="../js/points-system.js"></script>
+<script src="../js/home.js"></script>
+
+</body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configurações de Acessibilidade</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../js/tailwind-config.js"></script>
+<script src="../js/dark-mode.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+<link href="../css/animations.css" rel="stylesheet"/>
+<link href="../css/buttons.css" rel="stylesheet"/>
+<link href="../css/cards.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<!-- Header -->
+<header class="flex items-center bg-surface-light dark:bg-surface-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<button onclick="goBack()" class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center text-text-light dark:text-text-dark">Acessibilidade</h1>
+<div class="size-10 shrink-0"></div>
+</header>
+
+<main class="flex-1 px-4 pb-16 overflow-y-auto">
+<!-- Configurações de Fonte -->
+<section class="mb-6 pt-4">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4">Tamanho da Fonte</h2>
+<div class="interactive-card p-4">
+<div class="flex items-center justify-between mb-4">
+<span class="text-text-light dark:text-text-dark">Tamanho atual:</span>
+<span class="font-bold text-primary" id="currentSize">Médio</span>
+</div>
+<div class="flex gap-2">
+<button onclick="setFontSize('small')" class="btn-secondary flex-1 py-2 text-sm">Pequeno</button>
+<button onclick="setFontSize('medium')" class="btn-primary flex-1 py-2 text-sm">Médio</button>
+<button onclick="setFontSize('large')" class="btn-secondary flex-1 py-2 text-sm">Grande</button>
+</div>
+</div>
+</section>
+
+<!-- Alto Contraste -->
+<section class="mb-6">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4">Contraste</h2>
+<div class="interactive-card p-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-semibold text-text-light dark:text-text-dark">Alto Contraste</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Melhora a visibilidade dos elementos</p>
+</div>
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-surface-subtle-light dark:bg-surface-subtle-dark p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary">
+<input id="contrastToggle" class="invisible absolute" type="checkbox"/>
+<div class="h-full w-[27px] rounded-full bg-white dark:bg-gray-200 transition-transform"></div>
+</label>
+</div>
+</div>
+</section>
+
+<!-- Navegação por Voz -->
+<section class="mb-6">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4">Navegação por Voz</h2>
+<div class="interactive-card p-4">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="font-semibold text-text-light dark:text-text-dark">Comandos de Voz</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Navegue usando comandos de voz</p>
+</div>
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-surface-subtle-light dark:bg-surface-subtle-dark p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary">
+<input id="voiceNavToggle" class="invisible absolute" type="checkbox"/>
+<div class="h-full w-[27px] rounded-full bg-white dark:bg-gray-200 transition-transform"></div>
+</label>
+</div>
+<div class="space-y-2 text-sm text-text-light/70 dark:text-text-dark/70">
+<p><strong>Comandos disponíveis:</strong></p>
+<p>• "Ir para início" - Volta à tela principal</p>
+<p>• "Abrir assistente" - Abre o chat</p>
+<p>• "Configurações" - Abre configurações</p>
+</div>
+</div>
+</section>
+
+<!-- Leitura de Tela -->
+<section class="mb-6">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4">Leitura de Tela</h2>
+<div class="interactive-card p-4">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="font-semibold text-text-light dark:text-text-dark">Narração Automática</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Lê o conteúdo da tela automaticamente</p>
+</div>
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-surface-subtle-light dark:bg-surface-subtle-dark p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary">
+<input id="screenReaderToggle" class="invisible absolute" type="checkbox"/>
+<div class="h-full w-[27px] rounded-full bg-white dark:bg-gray-200 transition-transform"></div>
+</label>
+</div>
+<button onclick="testScreenReader()" class="btn-secondary w-full py-2">
+<span class="material-symbols-outlined text-lg mr-2">volume_up</span>
+Testar Narração
+</button>
+</div>
+</section>
+
+<!-- Botão Salvar -->
+<div class="mb-6">
+<button onclick="saveSettings()" class="btn-primary w-full py-3 animate-fadeIn">
+<span class="material-symbols-outlined text-lg mr-2">save</span>
+Salvar Configurações
+</button>
+</div>
+</main>
+
+<footer class="sticky bottom-0">
+<div class="flex gap-2 border-t border-[#f0f4f2] dark:border-subtext-dark/20 bg-white dark:bg-[#1A2C22] px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="home.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">home</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Início</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="assistente.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="bem-estar.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Bem-estar</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="setting.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Perfil</p>
+</a>
+</div>
+</footer>
+</div>
+</div>
+
+<script src="../js/inclusividade.js"></script>
+</body>
+</html>

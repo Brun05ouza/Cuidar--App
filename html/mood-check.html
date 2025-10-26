@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Como você está se sentindo?</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="../points-notification.css" rel="stylesheet"/>
+<script src="../js/tailwind-config.js"></script>`n<script src="../js/dark-mode.js"></script>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+<link href="../css/animations.css" rel="stylesheet"/>
+<link href="../css/buttons.css" rel="stylesheet"/>
+<link href="../css/cards.css" rel="stylesheet"/>
+<link href="../css/mood-check.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<main class="flex-grow flex flex-col justify-center items-center p-6">
+
+<!-- Greeting -->
+<div class="text-center mb-8">
+<div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-green-400 flex items-center justify-center mb-4 mx-auto">
+<span class="text-white font-bold text-2xl">M</span>
+</div>
+<h1 class="text-text-light dark:text-text-dark text-3xl font-bold mb-2" id="greeting">Olá, Maria!</h1>
+<p class="text-subtext-light dark:text-subtext-dark text-lg">Como você está se sentindo hoje?</p>
+</div>
+
+<!-- Mood Options -->
+<div class="w-full max-w-sm space-y-4">
+<button onclick="setMood('great')" class="interactive-card mood-btn w-full flex items-center gap-4 p-4 animate-slideUp">
+<div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-2xl">
+😊
+</div>
+<div class="flex-1 text-left">
+<h3 class="text-text-light dark:text-text-dark font-semibold">Ótimo</h3>
+<p class="text-subtext-light dark:text-subtext-dark text-sm">Estou me sentindo muito bem!</p>
+</div>
+</button>
+
+<button onclick="setMood('good')" class="interactive-card mood-btn w-full flex items-center gap-4 p-4 animate-slideUp">
+<div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-2xl">
+🙂
+</div>
+<div class="flex-1 text-left">
+<h3 class="text-text-light dark:text-text-dark font-semibold">Bem</h3>
+<p class="text-subtext-light dark:text-subtext-dark text-sm">Estou bem, tudo normal</p>
+</div>
+</button>
+
+<button onclick="setMood('tired')" class="interactive-card mood-btn w-full flex items-center gap-4 p-4 animate-slideUp">
+<div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-2xl">
+😴
+</div>
+<div class="flex-1 text-left">
+<h3 class="text-text-light dark:text-text-dark font-semibold">Cansado</h3>
+<p class="text-subtext-light dark:text-subtext-dark text-sm">Preciso de um descanso</p>
+</div>
+</button>
+
+<button onclick="setMood('stressed')" class="interactive-card mood-btn w-full flex items-center gap-4 p-4 animate-slideUp">
+<div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-2xl">
+😰
+</div>
+<div class="flex-1 text-left">
+<h3 class="text-text-light dark:text-text-dark font-semibold">Estressado</h3>
+<p class="text-subtext-light dark:text-subtext-dark text-sm">Estou um pouco ansioso</p>
+</div>
+</button>
+</div>
+
+<!-- Skip Button -->
+<button onclick="skipMoodCheck()" class="mt-8 text-subtext-light dark:text-subtext-dark text-sm hover:text-primary transition-colors">
+Pular por agora
+</button>
+
+</main>
+</div>
+</div>
+
+<script src="../js/points-system.js"></script>
+<script src="../js/mood-check.js"></script>
+
+</body></html>

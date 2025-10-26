@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recompensas - Cuidar +</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="../points-notification.css" rel="stylesheet"/>
+<script src="../js/tailwind-config.js"></script><script src="../js/dark-mode.js"></script>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+<link href="../css/animations.css" rel="stylesheet"/>
+<link href="../css/buttons.css" rel="stylesheet"/>
+<link href="../css/cards.css" rel="stylesheet"/>
+<link href="../css/recompensas.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<!-- Header -->
+<header class="flex items-center bg-surface-light dark:bg-surface-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<button onclick="goBack()" class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Recompensas</h1>
+<div class="size-10 shrink-0"></div>
+</header>
+
+<main class="flex-1 px-4 pb-16 overflow-y-auto">
+<!-- Points Header -->
+<div class="card-gradient bg-gradient-to-br from-yellow-400 via-yellow-500 to-orange-500 p-6 mb-6 text-white shadow-lg">
+<div class="text-center">
+<div class="text-4xl mb-2">🏆</div>
+<h2 class="text-2xl font-bold mb-2">Seus Pontos</h2>
+<div class="flex items-center justify-center gap-2 mb-4">
+<span class="material-symbols-outlined text-3xl">stars</span>
+<span class="text-4xl font-bold" id="userPoints">250</span>
+</div>
+<p class="text-yellow-100 text-sm">Continue participando para ganhar mais pontos!</p>
+</div>
+</div>
+
+<!-- Como Ganhar Pontos -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 mb-6">
+<h3 class="font-bold text-text-light dark:text-text-dark mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+Como Ganhar Pontos
+</h3>
+<div class="space-y-2 text-sm text-text-light/70 dark:text-text-dark/70">
+<div class="flex items-center gap-2">
+<span class="text-green-500">+10</span>
+<span>Login diário</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-green-500">+20</span>
+<span>Completar questionário de bem-estar</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-green-500">+5</span>
+<span>Usar exercícios de respiração</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-green-500">+25</span>
+<span>Conversar com o assistente</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-green-500">+30</span>
+<span>Completar check-in de humor</span>
+</div>
+</div>
+</div>
+
+<!-- Recompensas Disponíveis -->
+<h3 class="font-bold text-text-light dark:text-text-dark mb-4">Recompensas Disponíveis</h3>
+
+<div class="space-y-4">
+<!-- Café Grátis -->
+<div class="interactive-card bg-surface-light dark:bg-surface-dark p-4 border border-surface-subtle-light dark:border-surface-subtle-dark animate-fadeIn">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-4xl">☕</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Café Grátis</h4>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Vale para cantina da empresa</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm">stars</span>
+<span class="text-sm font-medium text-yellow-600">150 pontos</span>
+</div>
+</div>
+</div>
+<button onclick="redeemReward('cafe', 150)" class="btn-primary px-4 py-2 font-medium hover-glow">
+Resgatar
+</button>
+</div>
+</div>
+
+<!-- Desconto Almoço -->
+<div class="reward-card bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-surface-subtle-light dark:border-surface-subtle-dark">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-4xl">🍽️</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Desconto 20% Almoço</h4>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Restaurante corporativo</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm">stars</span>
+<span class="text-sm font-medium text-yellow-600">300 pontos</span>
+</div>
+</div>
+</div>
+<button onclick="redeemReward('almoco', 300)" class="px-4 py-2 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors">
+Resgatar
+</button>
+</div>
+</div>
+
+<!-- Academia -->
+<div class="reward-card bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-surface-subtle-light dark:border-surface-subtle-dark">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-4xl">🏋️</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Academia 1 Semana</h4>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Acesso livre à academia</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm">stars</span>
+<span class="text-sm font-medium text-yellow-600">600 pontos</span>
+</div>
+</div>
+</div>
+<button onclick="redeemReward('academia', 600)" class="px-4 py-2 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors">
+Resgatar
+</button>
+</div>
+</div>
+
+<!-- Home Office -->
+<div class="reward-card bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-surface-subtle-light dark:border-surface-subtle-dark">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-4xl">🏠</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Home Office 1 Dia</h4>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Trabalho remoto aprovado</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm">stars</span>
+<span class="text-sm font-medium text-yellow-600">900 pontos</span>
+</div>
+</div>
+</div>
+<button onclick="redeemReward('homeoffice', 900)" class="px-4 py-2 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors">
+Resgatar
+</button>
+</div>
+</div>
+
+<!-- Vale Presente -->
+<div class="reward-card bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-surface-subtle-light dark:border-surface-subtle-dark">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-4xl">🎁</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Vale Presente R$50</h4>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Lojas parceiras</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm">stars</span>
+<span class="text-sm font-medium text-yellow-600">1500 pontos</span>
+</div>
+</div>
+</div>
+<button onclick="redeemReward('vale', 1500)" class="px-4 py-2 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors">
+Resgatar
+</button>
+</div>
+</div>
+
+<!-- Dia de Folga -->
+<div class="reward-card bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-surface-subtle-light dark:border-surface-subtle-dark">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-4xl">🌴</div>
+<div>
+<h4 class="font-semibold text-text-light dark:text-text-dark">Dia de Folga Extra</h4>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Folga remunerada adicional</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm">stars</span>
+<span class="text-sm font-medium text-yellow-600">2000 pontos</span>
+</div>
+</div>
+</div>
+<button onclick="redeemReward('folga', 2000)" class="px-4 py-2 bg-primary text-white rounded-xl font-medium hover:bg-primary/90 transition-colors">
+Resgatar
+</button>
+</div>
+</div>
+</div>
+
+<!-- Histórico de Resgates -->
+<div class="mt-8 bg-surface-light dark:bg-surface-dark rounded-2xl p-4">
+<h3 class="font-bold text-text-light dark:text-text-dark mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+Últimos Resgates
+</h3>
+<div id="rewardHistory" class="space-y-2 text-sm text-text-light/70 dark:text-text-dark/70">
+<p class="text-center py-4">Nenhum resgate ainda</p>
+</div>
+</div>
+</main>
+
+<footer class="sticky bottom-0">
+<div class="flex gap-2 border-t border-[#f0f4f2] dark:border-subtext-dark/20 bg-white dark:bg-[#1A2C22] px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="home.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">home</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Início</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="assistente.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="bem-estar.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Bem-estar</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="recompensas.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill text-2xl">redeem</span>
+</div>
+<p class="text-primary text-xs font-medium leading-normal tracking-[0.015em]">Recompensas</p>
+</a>
+</div>
+</footer>
+</div>
+</div>
+
+<script src="../js/points-system.js"></script>
+<script src="../js/recompensas.js"></script>
+
+</body>
+</html>

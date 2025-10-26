@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bem-vindo ao seu Espaço de Bem-Estar</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1dc962",
+              "background-light": "#f6f8f7",
+              "background-dark": "#112117",
+              "text-light": "#111714",
+              "text-dark": "#f6f8f7",
+              "text-muted-light": "#648772",
+              "text-muted-dark": "#a0b5a9",
+              "card-light": "#ffffff",
+              "card-dark": "#1a2c22",
+              "border-light": "#dce5df",
+              "border-dark": "#2c3e34"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "0.75rem",
+              "xl": "1rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden" style='font-family: "Inter", "Noto Sans", sans-serif;'>
+<main class="flex-grow flex flex-col justify-between p-4 pt-8">
+<div class="flex flex-col">
+<!-- PageIndicators Component -->
+<div class="flex w-full flex-row items-center justify-center gap-3 py-5">
+<div class="h-2 w-8 rounded-full bg-primary"></div>
+<div class="h-2 w-8 rounded-full bg-border-light dark:bg-border-dark"></div>
+<div class="h-2 w-8 rounded-full bg-border-light dark:bg-border-dark"></div>
+<div class="h-2 w-8 rounded-full bg-border-light dark:bg-border-dark"></div>
+</div>
+<!-- HeadlineText Component -->
+<h1 class="text-text-light dark:text-text-dark tracking-tight text-[32px] font-bold leading-tight px-4 text-center pb-3 pt-6">Como você prefere absorver o conteúdo?</h1>
+<!-- BodyText Component -->
+<p class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal pb-3 pt-1 px-4 text-center">Escolha a forma que mais lhe agrada para uma experiência personalizada.</p>
+<!-- Modified ImageGrid as Selection Cards -->
+<div class="grid grid-cols-1 gap-4 p-4">
+<!-- Option: Ler -->
+<div data-option="read" class="flex items-center gap-4 p-4 rounded-xl cursor-pointer border-2 border-primary bg-primary/10 dark:bg-primary/20 transition-all hover:shadow-md">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 dark:bg-primary/30 text-primary">
+<span class="material-symbols-outlined text-3xl">menu_book</span>
+</div>
+<div class="flex-1">
+<p class="text-text-light dark:text-text-dark text-lg font-bold leading-normal">Ler</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal">Artigos, guias e reflexões</p>
+</div>
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white dark:text-text-dark check-icon">
+<span class="material-symbols-outlined text-base">check</span>
+</div>
+</div>
+<!-- Option: Ouvir -->
+<div data-option="listen" class="flex items-center gap-4 p-4 rounded-xl cursor-pointer border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark transition-all hover:shadow-md">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-border-light dark:bg-border-dark text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined text-3xl">headphones</span>
+</div>
+<div class="flex-1">
+<p class="text-text-light dark:text-text-dark text-lg font-bold leading-normal">Ouvir</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal">Meditações guiadas e podcasts</p>
+</div>
+</div>
+<!-- Option: Assistir -->
+<div data-option="watch" class="flex items-center gap-4 p-4 rounded-xl cursor-pointer border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark transition-all hover:shadow-md">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-border-light dark:bg-border-dark text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined text-3xl">play_circle</span>
+</div>
+<div class="flex-1">
+<p class="text-text-light dark:text-text-dark text-lg font-bold leading-normal">Assistir</p>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm font-normal leading-normal">Vídeos, tutoriais e práticas</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ButtonGroup Component -->
+<div class="flex justify-stretch w-full mt-8">
+<div class="flex flex-1 gap-3 flex-wrap px-4 py-3 justify-between">
+<button onclick="skipSetup()" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-transparent text-text-light dark:text-text-dark text-base font-bold leading-normal tracking-[0.015em] transition-colors hover:bg-card-light dark:hover:bg-card-dark">
+<span class="truncate">Pular</span>
+</button>
+<button onclick="nextStep()" class="flex flex-1 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary text-text-light dark:text-text-dark text-base font-bold leading-normal tracking-[0.015em] transition-all hover:bg-primary/90 hover:shadow-lg">
+<span class="truncate">Avançar</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+let selectedPreference = 'read'; // Default selection
+
+// Add click handlers for options
+document.addEventListener('DOMContentLoaded', function() {
+  const options = document.querySelectorAll('[data-option]');
+  options.forEach(option => {
+    option.addEventListener('click', function() {
+      // Remove selection from all options
+      options.forEach(opt => {
+        opt.classList.remove('border-primary', 'bg-primary/10', 'dark:bg-primary/20');
+        opt.classList.add('border-border-light', 'dark:border-border-dark', 'bg-card-light', 'dark:bg-card-dark');
+        const icon = opt.querySelector('.rounded-full');
+        icon.classList.remove('bg-primary/20', 'dark:bg-primary/30', 'text-primary');
+        icon.classList.add('bg-border-light', 'dark:bg-border-dark', 'text-text-muted-light', 'dark:text-text-muted-dark');
+        const check = opt.querySelector('.check-icon');
+        if (check) check.remove();
+      });
+      
+      // Add selection to clicked option
+      this.classList.remove('border-border-light', 'dark:border-border-dark', 'bg-card-light', 'dark:bg-card-dark');
+      this.classList.add('border-primary', 'bg-primary/10', 'dark:bg-primary/20');
+      const icon = this.querySelector('.rounded-full');
+      icon.classList.remove('bg-border-light', 'dark:bg-border-dark', 'text-text-muted-light', 'dark:text-text-muted-dark');
+      icon.classList.add('bg-primary/20', 'dark:bg-primary/30', 'text-primary');
+      
+      // Add check icon
+      const checkIcon = document.createElement('div');
+      checkIcon.className = 'check-icon flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white dark:text-text-dark';
+      checkIcon.innerHTML = '<span class="material-symbols-outlined text-base">check</span>';
+      this.appendChild(checkIcon);
+      
+      selectedPreference = this.dataset.option;
+    });
+  });
+});
+
+function nextStep() {
+  // Save preference
+  localStorage.setItem('contentPreference', selectedPreference);
+  // Navigate to next step
+  window.location.href = 'letras.html';
+}
+
+function skipSetup() {
+  // Skip and return to settings
+  window.location.href = 'setting.html';
+}
+</script>
+
+</body></html>

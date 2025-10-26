@@ -1,0 +1,72 @@
+/* Layout de Aplicativo Móvel */
+body {
+  margin: 0;
+  padding: 0;
+  background: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #1a1a1a, #2d2d2d, #1a1a1a, #333);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.app-container {
+  width: 420px;
+  max-width: 100vw;
+  min-height: 812px;
+  background: var(--bg-color, #f6f8f7);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  overflow-y: auto;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    border-radius: 24px;
+    margin: 20px;
+  }
+}
+
+/* Status bar simulado */
+.status-bar {
+  height: 44px;
+  background: var(--bg-color, #f6f8f7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-bar .time {
+  color: var(--text-color, #111714);
+}
+
+.status-bar .indicators {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--text-color, #111714);
+}

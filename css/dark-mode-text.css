@@ -1,0 +1,83 @@
+/* Correções de texto para modo escuro */
+
+/* Textos gerais */
+.dark body {
+  color: #f9fafb;
+}
+
+/* Cards e containers */
+.dark .card,
+.dark .interactive-card {
+  color: #f9fafb;
+}
+
+/* Inputs e formulários */
+.dark input,
+.dark textarea,
+.dark select {
+  color: #f9fafb !important;
+  background-color: #374151 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Botões */
+.dark .btn-secondary {
+  color: #1dc962;
+}
+
+.dark .btn-icon {
+  color: #f9fafb;
+  background: #374151;
+  border-color: #4b5563;
+}
+
+/* Modais */
+.dark .modal-enter,
+.dark #motivationalModal .bg-white,
+.dark #rewardsModal .bg-white {
+  background: #1f2937 !important;
+  color: #f9fafb;
+}
+
+/* Labels e textos pequenos */
+.dark label,
+.dark .text-sm,
+.dark .text-xs {
+  color: #d1d5db;
+}
+
+/* Links */
+.dark a:not(.text-primary) {
+  color: #93c5fd;
+}
+
+/* Textos específicos que ficam invisíveis */
+.dark .text-gray-900 {
+  color: #f9fafb !important;
+}
+
+.dark .text-gray-600 {
+  color: #d1d5db !important;
+}
+
+.dark .text-gray-700 {
+  color: #e5e7eb !important;
+}
+
+/* Correções para modais */
+.dark .reward-item {
+  border-color: #4b5563 !important;
+}
+
+.dark .reward-item:hover {
+  background-color: #374151 !important;
+}
+
+.dark .reward-item h4,
+.dark .reward-item p {
+  color: #f9fafb !important;
+}

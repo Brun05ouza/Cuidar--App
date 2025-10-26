@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configurações</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="../js/tailwind-config.js"></script>`n<script src="../js/dark-mode.js"></script>
+<script src="../js/dark-mode.js"></script>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center bg-surface-light dark:bg-surface-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<button onclick="goBack()" class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center text-text-light dark:text-text-dark">Configurações</h1>
+<div class="size-10 shrink-0"></div>
+</header>
+
+<main class="flex-1 px-4 pb-24">
+<!-- Perfil do Usuário -->
+<section class="mb-8">
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pt-5 pb-3 text-text-light dark:text-text-dark">Perfil</h2>
+
+<!-- Info do Usuário -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg p-4 mb-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-green-400 flex items-center justify-center">
+<span class="text-white font-bold text-xl">M</span>
+</div>
+<div class="flex-1">
+<h3 class="font-semibold text-text-light dark:text-text-dark">Maria Silva</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">maria.silva@empresa.com</p>
+<p class="text-xs text-text-light/50 dark:text-text-dark/50">CPF: 123.456.789-00</p>
+</div>
+<button onclick="editProfile()" class="text-primary hover:text-primary/80">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+
+<!-- Estatísticas -->
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg p-3 text-center">
+<div class="text-2xl font-bold text-primary" id="userPoints">250</div>
+<div class="text-xs text-text-light/70 dark:text-text-dark/70">Pontos</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg p-3 text-center">
+<div class="text-2xl font-bold text-blue-500">15</div>
+<div class="text-xs text-text-light/70 dark:text-text-dark/70">Check-ins</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg p-3 text-center">
+<div class="text-2xl font-bold text-green-500">7</div>
+<div class="text-xs text-text-light/70 dark:text-text-dark/70">Dias</div>
+</div>
+</div>
+
+<!-- Configurações de Perfil -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg divide-y divide-background-light dark:divide-background-dark">
+<button onclick="changePassword()" class="flex items-center gap-4 px-4 min-h-14 justify-between hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors w-full">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-surface-subtle-light dark:bg-surface-subtle-dark shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">lock</span>
+</div>
+<p class="text-base font-normal leading-normal flex-1 truncate text-left text-text-light dark:text-text-dark">Alterar senha</p>
+</div>
+<span class="material-symbols-outlined text-xl text-text-light/50 dark:text-text-dark/50">chevron_right</span>
+</button>
+<button onclick="editProfile()" class="flex items-center gap-4 px-4 min-h-14 justify-between hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors w-full">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-surface-subtle-light dark:bg-surface-subtle-dark shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">person</span>
+</div>
+<p class="text-base font-normal leading-normal flex-1 truncate text-left text-text-light dark:text-text-dark">Editar perfil</p>
+</div>
+<span class="material-symbols-outlined text-xl text-text-light/50 dark:text-text-dark/50">chevron_right</span>
+</button>
+</div>
+</section>
+
+<!-- Configurações Gerais -->
+<section>
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pt-5 pb-3 text-text-light dark:text-text-dark">Geral</h2>
+
+<!-- Notificações -->
+<div class="flex flex-col gap-0.5 mb-6">
+<h3 class="text-sm font-medium text-text-light/70 dark:text-text-dark/70 px-4 pb-2">Notificações</h3>
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg">
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-surface-subtle-light dark:bg-surface-subtle-dark shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">notifications</span>
+</div>
+<p class="text-base font-normal leading-normal flex-1 truncate text-text-light dark:text-text-dark">Notificações</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-surface-subtle-light dark:bg-surface-subtle-dark p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary">
+<input checked="" class="invisible absolute" type="checkbox"/>
+<div class="h-full w-[27px] rounded-full bg-white dark:bg-gray-200 transition-transform" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Acessibilidade -->
+<div class="flex flex-col gap-0.5 mb-6">
+<h3 class="text-sm font-medium text-text-light/70 dark:text-text-dark/70 px-4 pb-2">Acessibilidade</h3>
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg divide-y divide-background-light dark:divide-background-dark">
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-surface-subtle-light dark:bg-surface-subtle-dark shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">text_fields</span>
+</div>
+<p class="text-base font-normal leading-normal flex-1 truncate text-text-light dark:text-text-dark">Tamanho do texto</p>
+</div>
+<div class="shrink-0">
+<button onclick="changeFontSize()" class="text-base font-medium leading-normal text-text-light/80 dark:text-text-dark/80 flex items-center gap-2" id="fontSizeBtn">Médio <span class="material-symbols-outlined text-xl">expand_more</span></button>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-surface-subtle-light dark:bg-surface-subtle-dark shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">dark_mode</span>
+</div>
+<p class="text-base font-normal leading-normal flex-1 truncate text-text-light dark:text-text-dark">Modo escuro</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-surface-subtle-light dark:bg-surface-subtle-dark p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary">
+<input id="darkModeToggle" class="invisible absolute" type="checkbox"/>
+<div class="h-full w-[27px] rounded-full bg-white dark:bg-gray-200 transition-transform" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+</label>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-surface-subtle-light dark:bg-surface-subtle-dark shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">record_voice_over</span>
+</div>
+<p class="text-base font-normal leading-normal flex-1 truncate text-text-light dark:text-text-dark">Modo de voz</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-surface-subtle-light dark:bg-surface-subtle-dark p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary">
+<input id="voiceToggle" class="invisible absolute" type="checkbox"/>
+<div class="h-full w-[27px] rounded-full bg-white dark:bg-gray-200 transition-transform" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+</label>
+</div>
+</div>
+<button onclick="configureAccessibility()" class="flex items-center gap-4 px-4 min-h-14 justify-between hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-surface-subtle-light dark:bg-surface-subtle-dark shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">accessibility_new</span>
+</div>
+<p class="text-base font-normal leading-normal flex-1 truncate text-text-light dark:text-text-dark">Configurar Acessibilidade</p>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-xl text-text-light/50 dark:text-text-dark/50">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+</section>
+
+
+
+<!-- Logout Section -->
+<section class="pb-10">
+<div class="flex flex-col gap-3">
+<h3 class="text-sm font-medium text-text-light/70 dark:text-text-dark/70 px-4">Conta</h3>
+<button onclick="logout()" class="flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-red-500">
+<span class="material-symbols-outlined text-3xl">logout</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-text-light dark:text-text-dark">Sair da conta</p>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Desconectar do aplicativo</p>
+</div>
+<span class="material-symbols-outlined text-text-light/50 dark:text-text-dark/50">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+
+<footer class="sticky bottom-0">
+<div class="flex gap-2 border-t border-[#f0f4f2] dark:border-subtext-dark/20 bg-white dark:bg-[#1A2C22] px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="home.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">home</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Início</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="assistente.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="bem-estar.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Bem-estar</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="setting.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill text-2xl">person</span>
+</div>
+<p class="text-primary text-xs font-medium leading-normal tracking-[0.015em]">Perfil</p>
+</a>
+</div>
+</footer>
+</div>
+</div>
+
+<script src="../js/setting.js"></script>
+
+</body></html>

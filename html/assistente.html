@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assistente de Bem-Estar</title>
+<link href="../app-layout.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="../js/tailwind-config.js"></script>`n<script src="../js/dark-mode.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="../points-notification.css" rel="stylesheet"/>
+<link href="../css/tailwind-config.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-container" style="--bg-color: #f6f8f7; --text-color: #111714;">
+<!-- Status Bar -->
+<div class="status-bar">
+<div class="time">9:41</div>
+<div class="indicators">
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">📶</span>
+<span style="font-size: 12px;">🔋</span>
+</div>
+</div>
+
+<div class="relative flex h-full flex-col bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center bg-surface-light dark:bg-surface-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<button onclick="goBack()" class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center text-text-light dark:text-text-dark">Assistente de Bem-Estar</h1>
+<button onclick="openSettings()" class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-2xl text-text-light dark:text-text-dark">settings</span>
+</button>
+</header>
+
+<!-- Welcome Section -->
+<div class="px-4 py-6 bg-gradient-to-r from-primary/5 to-green-50 dark:from-primary/10 dark:to-green-900/20">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-green-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">psychology</span>
+</div>
+<div>
+<h2 class="text-text-light dark:text-text-dark font-semibold">Assistente de Bem-Estar</h2>
+<p class="text-text-muted-light dark:text-text-muted-dark text-sm">Sempre aqui para ajudar você</p>
+</div>
+</div>
+</div>
+
+<!-- Conversation Area -->
+<main class="flex-1 overflow-y-auto px-4 py-4">
+<div class="space-y-4 max-w-full">
+
+<!-- AI Welcome Message -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-green-400 flex items-center justify-center shrink-0 mt-1">
+<span class="text-white font-bold text-xs">AI</span>
+</div>
+<div class="flex-1">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl rounded-tl-md px-4 py-3 shadow-sm">
+<p class="text-text-light dark:text-text-dark text-sm leading-relaxed">
+Olá! Sou seu assistente de bem-estar. Como você está se sentindo hoje?
+</p>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<button onclick="playMessage('Olá! Sou seu assistente de bem-estar. Como você está se sentindo hoje?')" class="flex items-center gap-1 text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors text-xs">
+<span class="material-symbols-outlined text-sm">volume_up</span>
+Ouvir
+</button>
+<span class="text-text-muted-light dark:text-text-muted-dark text-xs">Agora</span>
+</div>
+</div>
+</div>
+
+<!-- User Message -->
+<div class="flex items-start gap-3 justify-end">
+<div class="flex-1 flex flex-col items-end">
+<div class="bg-primary rounded-2xl rounded-tr-md px-4 py-3 shadow-sm max-w-[280px]">
+<p class="text-white text-sm leading-relaxed">
+Oi! Estou me sentindo um pouco ansioso hoje. Você pode me ajudar?
+</p>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-text-muted-light dark:text-text-muted-dark text-xs">Você • Agora</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center shrink-0 mt-1">
+<span class="text-white font-bold text-xs">M</span>
+</div>
+</div>
+
+<!-- AI Response with Action -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-green-400 flex items-center justify-center shrink-0 mt-1">
+<span class="text-white font-bold text-xs">AI</span>
+</div>
+<div class="flex-1">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl rounded-tl-md px-4 py-3 shadow-sm">
+<p class="text-text-light dark:text-text-dark text-sm leading-relaxed mb-3">
+Entendo. Que tal tentarmos um exercício de respiração? Pode ajudar a aliviar a ansiedade.
+</p>
+<button onclick="startBreathingExercise()" class="flex items-center gap-2 bg-primary/10 hover:bg-primary/20 px-3 py-2 rounded-full text-xs font-medium text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">air</span>
+Iniciar Respiração Guiada
+</button>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<button onclick="playMessage('Entendo. Que tal tentarmos um exercício de respiração? Pode ajudar a aliviar a ansiedade.')" class="flex items-center gap-1 text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors text-xs">
+<span class="material-symbols-outlined text-sm">volume_up</span>
+Ouvir
+</button>
+<span class="text-text-muted-light dark:text-text-muted-dark text-xs">Agora</span>
+</div>
+</div>
+</div>
+
+<!-- Quick Actions -->
+<div class="mt-6">
+<h3 class="text-text-light dark:text-text-dark font-medium text-sm mb-3 px-2">Sugestões rápidas</h3>
+<div class="grid grid-cols-2 gap-2">
+<button onclick="quickAction('mood')" class="flex items-center gap-2 p-3 rounded-xl bg-surface-light dark:bg-surface-dark hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors">
+<span class="material-symbols-outlined text-primary text-lg">mood</span>
+<span class="text-text-light dark:text-text-dark text-xs font-medium">Como me sinto</span>
+</button>
+<button onclick="quickAction('meditation')" class="flex items-center gap-2 p-3 rounded-xl bg-surface-light dark:bg-surface-dark hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark transition-colors">
+<span class="material-symbols-outlined text-primary text-lg">self_improvement</span>
+<span class="text-text-light dark:text-text-dark text-xs font-medium">Meditação</span>
+</button>
+</div>
+</div>
+
+</div>
+</main>
+
+<!-- Input Bar -->
+<div class="bg-surface-light dark:bg-surface-dark p-4 border-t border-border-light dark:border-border-dark shrink-0">
+<div class="flex items-center gap-2 bg-surface-subtle-light dark:bg-surface-subtle-dark rounded-2xl p-2">
+<input id="messageInput" class="flex-1 bg-transparent border-none focus:ring-0 text-text-light dark:text-text-dark placeholder-text-muted-light dark:placeholder-text-muted-dark px-3 py-2 text-sm" placeholder="Digite uma mensagem..." type="text"/>
+<button onclick="sendMessage()" class="flex items-center justify-center h-9 w-9 text-text-muted-light dark:text-text-muted-dark hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">send</span>
+</button>
+<button onclick="startVoiceInput()" class="flex items-center justify-center h-9 w-9 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-xl">mic</span>
+</button>
+</div>
+</div>
+
+<footer class="sticky bottom-0">
+<div class="flex gap-2 border-t border-[#f0f4f2] dark:border-subtext-dark/20 bg-white dark:bg-[#1A2C22] px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="home.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">home</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Início</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary" href="assistente.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill text-2xl">chat_bubble</span>
+</div>
+<p class="text-primary text-xs font-medium leading-normal tracking-[0.015em]">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="bem-estar.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Bem-estar</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-subtext-light dark:text-subtext-dark" href="setting.html">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<p class="text-subtext-light dark:text-subtext-dark text-xs font-medium leading-normal tracking-[0.015em]">Perfil</p>
+</a>
+</div>
+</footer>
+</div>
+</div>
+
+<script src="../js/points-system.js"></script>
+<script src="../js/assistente.js"></script>
+
+</body></html>
